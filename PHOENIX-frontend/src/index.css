@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* ============================================
+   PhoenixCi — Global Styles (Tailwind v4)
+   ============================================ */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('./assets/fonts/Space_Grotesk/SpaceGrotesk-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --color-text: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.65);
+  --color-accent: #ffffff;
+  --color-accent-glow: rgba(255, 255, 255, 0.15);
+  --color-dark: #0a0a0a;
+  --font-primary: 'Space Grotesk', system-ui, sans-serif;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.25);
+}
+
+/* Default Theme (Orange) */
+body,
+.theme-orange {
+  --color-bg: #e8602c;
+  --color-bg-elevated: #d4561f;
+  --navbar-bg: #e8602c;
+  --theme-accent: #e8602c;
+}
+
+/* Dashboard Theme (Pink) */
+.theme-pink {
+  --color-bg: #bc9398;
+  --color-bg-elevated: #a97d82;
+  --navbar-bg: #bc9398;
+  --theme-accent: #bc9398;
+}
+
+@theme {
+  --color-orange-brand: #e8602c;
+  --color-pink-brand: #bc9398;
+  --color-cream: #ffffff;
+  --color-muted: rgba(255, 255, 255, 0.65);
+  --font-primary: 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* Base standard resets handled by Tailwind Preflight */
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.4) var(--color-bg);
+}
+
+/* Chrome, Edge, and Safari */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  border: 2px solid var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   Hero Typography — MASSIVE single-line
+   follow.art style: ultra-wide, fills viewport
+   ============================================ */
+
+.hero-title {
+  font-family: var(--font-primary);
+  font-size: clamp(8rem, 26vw, 34rem);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  white-space: nowrap;
+  text-align: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ============================================
+   Noise Texture Overlay
+   ============================================ */
+
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ============================================
+   Navbar
+   ============================================ */
+
+.navbar-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================
+   Page Transition
+   ============================================ */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--color-bg);
+}
