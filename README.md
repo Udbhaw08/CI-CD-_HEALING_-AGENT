@@ -1,6 +1,6 @@
 # 🚀 Autonomous CI/CD Healing Agent (Phoenix)
 
-[![Author](https://img.shields.io/badge/Author-Adarsh%20Singh-blue.svg)](https://github.com/Aadarshsingh16)
+[![Author](https://img.shields.io/badge/Author-Udbhaw-blue.svg)](https://github.com/udbhaw08)
 [![Framework](https://img.shields.io/badge/Backend-FastAPI%20%7C%20Python-009688.svg)](https://fastapi.tiangolo.com/)
 [![Frontend](https://img.shields.io/badge/Frontend-React%20%7C%20Vite%20%7C%20TypeScript-61DAFB.svg)](https://vitejs.dev/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -12,7 +12,7 @@ Phoenix is an autonomous system that detects CI test failures, analyzes raw comp
 
 ## 🔗 Project Links
 
-- **GitHub Repository**: [Aadarshsingh16/CI-CD-_HEALING_-AGENT](https://github.com/Aadarshsingh16/CI-CD-_HEALING_-AGENT.git)
+- **GitHub Repository**: [udbhaw08/CI-CD-_HEALING_-AGENT](https://github.com/udbhaw08/CI-CD-_HEALING_-AGENT.git)
 - **Live Frontend Dashboard**: [Live Site](https://autonomous-ci-cd-healing-agent-ten.vercel.app/)
 - **Backend API Docs**: [FastAPI OpenAPI Docs](https://autonomous-ci-cd-healing-agent-s3br.onrender.com/docs#/runs)
 - **Video Demonstration**: [LinkedIn Demonstration Post](https://www.linkedin.com/posts/adarsh-singh-44356b307_rift2026-hackathon-devops-activity-7430437335823110144-tFoB)
@@ -80,13 +80,13 @@ sequenceDiagram
 
 ## 🔬 The 7-Stage Agent Protocol
 
-1. **Repo Analyst Agent** ([`test_detector.py`](file:///c:/Users/adars/Autonomous-CI-CD-Healing-Agent/backend/agent/test_detector.py)): Inspects repository topology, detects language ecosystems, and configures Docker images & test runner commands.
-2. **Test Runner Agent** ([`sandbox_runner.py`](file:///c:/Users/adars/Autonomous-CI-CD-Healing-Agent/backend/agent/sandbox_runner.py)): Executes test and lint commands inside Docker container sandboxes (with automatic local native shell fallback).
-3. **Failure Parser Agent** ([`parser.py`](file:///c:/Users/adars/Autonomous-CI-CD-Healing-Agent/backend/agent/parser.py)): Converts raw, unstructured terminal output into structured error issues classified as `LINTING`, `SYNTAX`, `LOGIC`, `TYPE_ERROR`, `IMPORT`, or `INDENTATION`.
-4. **Fix Planner Agent** ([`fixer.py`](file:///c:/Users/adars/Autonomous-CI-CD-Healing-Agent/backend/agent/fixer.py)): Sorts and dependency-orders errors so structural syntax and import errors are fixed prior to complex logical regressions.
-5. **Code Editor Agent** ([`patcher.py`](file:///c:/Users/adars/Autonomous-CI-CD-Healing-Agent/backend/agent/patcher.py)): Utilizes a 2-pass LLM prompt strategy (JSON Repair Plan $\rightarrow$ Unified Diff Patch Generation) enforcing strict safety rules.
-6. **Git Operator Agent** ([`repo_manager.py`](file:///c:/Users/adars/Autonomous-CI-CD-Healing-Agent/backend/agent/repo_manager.py)): Isolated git branch management (`fix/phoenix-<timestamp>`), atomic commits with formatted messages (`[AI-AGENT] Fix <bug_type> in <file>:<line>`), and remote pushes.
-7. **Verifier** ([`orchestrator.py`](file:///c:/Users/adars/Autonomous-CI-CD-Healing-Agent/backend/agent/orchestrator.py)): Manages the outer retry loop, scoring code quality improvements, and closing the run when all tests pass.
+1. **Repo Analyst Agent** ([`test_detector.py`](backend/agent/test_detector.py)): Inspects repository topology, detects language ecosystems, and configures Docker images & test runner commands.
+2. **Test Runner Agent** ([`sandbox_runner.py`](backend/agent/sandbox_runner.py)): Executes test and lint commands inside Docker container sandboxes (with automatic local native shell fallback).
+3. **Failure Parser Agent** ([`parser.py`](backend/agent/parser.py)): Converts raw, unstructured terminal output into structured error issues classified as `LINTING`, `SYNTAX`, `LOGIC`, `TYPE_ERROR`, `IMPORT`, or `INDENTATION`.
+4. **Fix Planner Agent** ([`fixer.py`](backend/agent/fixer.py)): Sorts and dependency-orders errors so structural syntax and import errors are fixed prior to complex logical regressions.
+5. **Code Editor Agent** ([`patcher.py`](backend/agent/patcher.py)): Utilizes a 2-pass LLM prompt strategy (JSON Repair Plan $\rightarrow$ Unified Diff Patch Generation) enforcing strict safety rules.
+6. **Git Operator Agent** ([`repo_manager.py`](backend/agent/repo_manager.py)): Isolated git branch management (`fix/phoenix-<timestamp>`), atomic commits with formatted messages (`[AI-AGENT] Fix <bug_type> in <file>:<line>`), and remote pushes.
+7. **Verifier** ([`orchestrator.py`](backend/agent/orchestrator.py)): Manages the outer retry loop, scoring code quality improvements, and closing the run when all tests pass.
 
 ---
 
@@ -209,7 +209,7 @@ Content-Type: application/json
 {
   "repo_url": "https://github.com/example/broken-repo.git",
   "team_name": "Phoenix",
-  "team_leader": "Adarsh Singh",
+  "team_leader": "Udbhaw",
   "retry_limit": 5
 }
 ```
@@ -232,9 +232,8 @@ GET /api/runs/{run_id}/results
 
 ## 👤 Author & Maintainer
 
-**Adarsh Singh**
-- **GitHub**: [@Aadarshsingh16](https://github.com/Aadarshsingh16)
-- **LinkedIn**: [Adarsh Singh](https://www.linkedin.com/in/adarsh-singh-44356b307)
+**Udbhaw**
+- **GitHub**: [@udbhaw08](https://github.com/udbhaw08)
 - **Project**: Autonomous CI/CD Healing Agent (Phoenix)
 
 ---

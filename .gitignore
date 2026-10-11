@@ -21,6 +21,13 @@ env/
 .env.*
 *.env
 !.env.example
+*.backup
+
+# Archives
+*.rar
+*.zip
+*.tar.gz
+*.7z
 
 # Logs & Storage
 *.log
