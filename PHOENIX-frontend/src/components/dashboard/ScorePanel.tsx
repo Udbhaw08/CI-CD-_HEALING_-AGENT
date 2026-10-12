@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { TrendingUp, Award, Zap, ShieldCheck } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Award, Zap, ShieldCheck, Flame } from 'lucide-react';
 import { BarChart, Bar, XAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { useRunStore } from '../../store/runStore';
 
@@ -11,72 +11,92 @@ export const ScorePanel: React.FC = () => {
     const isTerminal = liveStatus === 'COMPLETED' || liveStatus === 'FAILED';
 
     const data = useMemo(() => [
-        { name: 'BASE', value: score?.base || 0, color: '#000' },
-        { name: 'SPEED', value: score?.speed_bonus || 0, color: '#22c55e' },
-        { name: 'EFFICIENCY', value: score?.efficiency_penalty || 0, color: '#ef4444' },
+        { name: 'Base', value: score?.base || 100, color: '#18181b' },
+        { name: 'Speed', value: score?.speed_bonus || 0, color: '#10b981' },
+        { name: 'Penalty', value: score?.efficiency_penalty || 0, color: '#f43f5e' },
     ], [score]);
+
+    const finalTotal = isTerminal ? (score?.final_total ?? 100) : 100;
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-white rounded-[2.5rem] p-10 shadow-xl shadow-black/5 border border-white/20"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: 'spring', damping: 28, stiffness: 300, delay: 0.05 }}
+            className="apple-glass rounded-[2rem] p-8 shadow-xl"
         >
-            <div className="flex items-center justify-between gap-6 mb-12">
-                <div className="space-y-1">
-                    <div className="flex items-center gap-3">
-                        <Award className="w-5 h-5 text-[#e8602c]" />
-                        <h3 className="text-2xl font-black italic tracking-tight text-black uppercase">Efficiency</h3>
+            {/* Header */}
+            <div className="flex items-center justify-between pb-6 mb-6 border-b border-black/[0.06]">
+                <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-[#e8602c]/10 flex items-center justify-center text-[#e8602c]">
+                        <Award className="w-4 h-4" />
                     </div>
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Aggregated performance score</p>
+                    <div>
+                        <h3 className="text-lg font-bold text-neutral-900 tracking-tight sf-display">
+                            Efficiency Index
+                        </h3>
+                        <p className="text-[11px] text-neutral-500 font-medium">Aggregated execution performance</p>
+                    </div>
                 </div>
 
                 <div className="flex items-baseline gap-1">
                     <motion.span
-                        initial={{ scale: 0.8, opacity: 0 }}
+                        key={finalTotal}
+                        initial={{ scale: 0.9, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
-                        className="text-6xl font-black text-black tracking-tighter"
+                        transition={{ type: 'spring', damping: 20, stiffness: 350 }}
+                        className="text-4xl font-extrabold text-neutral-900 tracking-tight sf-display"
                     >
-                        {isTerminal ? (score?.final_total || 0) : '...'}
+                        {isTerminal ? (score?.final_total || 0) : '—'}
                     </motion.span>
-                    <span className="text-xs font-black text-gray-300 uppercase tracking-widest italic">pts</span>
+                    <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">pts</span>
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-                <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100">
-                    <span className="text-[9px] font-bold text-gray-400 uppercase tracking-widest block mb-2">Base Potential</span>
-                    <div className="text-xl font-black text-black">{score?.base ?? 100}</div>
+            {/* Metric Pills */}
+            <div className="grid grid-cols-3 gap-3 mb-6">
+                <div className="p-3.5 rounded-2xl bg-black/[0.03] border border-black/[0.05]">
+                    <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider block mb-1">Base</span>
+                    <div className="text-lg font-bold text-neutral-900 sf-mono">{score?.base ?? 100}</div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-green-50/50 border border-green-100">
-                    <span className="text-[9px] font-bold text-green-600/60 uppercase tracking-widest block mb-2">Speed Bonus</span>
-                    <div className="text-xl font-black text-green-600">+{score?.speed_bonus || 0}</div>
+                <div className="p-3.5 rounded-2xl bg-emerald-500/[0.08] border border-emerald-500/20">
+                    <span className="text-[10px] font-semibold text-emerald-700 uppercase tracking-wider block mb-1">Speed</span>
+                    <div className="text-lg font-bold text-emerald-600 sf-mono">+{score?.speed_bonus || 0}</div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-red-50/50 border border-red-100">
-                    <span className="text-[9px] font-bold text-red-600/60 uppercase tracking-widest block mb-2">Efficiency Penalty</span>
-                    <div className="text-xl font-black text-red-600">-{score?.efficiency_penalty || 0}</div>
+                <div className="p-3.5 rounded-2xl bg-rose-500/[0.08] border border-rose-500/20">
+                    <span className="text-[10px] font-semibold text-rose-700 uppercase tracking-wider block mb-1">Penalty</span>
+                    <div className="text-lg font-bold text-rose-600 sf-mono">-{score?.efficiency_penalty || 0}</div>
                 </div>
             </div>
 
-            <div className="h-48 mt-4 w-full opacity-80">
+            {/* Apple Clean Bar Visualization */}
+            <div className="h-40 w-full pt-2">
                 <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={data} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
+                    <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                         <XAxis
                             dataKey="name"
                             axisLine={false}
                             tickLine={false}
-                            tick={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', fill: '#9CA3AF' }}
+                            tick={{ fontSize: 11, fontWeight: 600, fill: '#737373' }}
                         />
                         <Tooltip
-                            cursor={{ fill: 'rgba(0,0,0,0.02)' }}
-                            contentStyle={{ border: 'none', borderRadius: '12px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', fontSize: '9px' }}
+                            cursor={{ fill: 'rgba(0,0,0,0.03)', radius: 8 }}
+                            contentStyle={{
+                                background: 'rgba(255, 255, 255, 0.88)',
+                                backdropFilter: 'blur(16px)',
+                                border: '1px solid rgba(255, 255, 255, 0.6)',
+                                borderRadius: '14px',
+                                boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)',
+                                fontSize: '11px',
+                                fontWeight: 600,
+                                padding: '8px 12px'
+                            }}
                         />
-                        <Bar dataKey="value" radius={[10, 10, 10, 10]} barSize={40}>
+                        <Bar dataKey="value" radius={[8, 8, 8, 8]} barSize={32}>
                             {data.map((entry, index) => (
-                                <Cell key={`cell-${index}`} fill={entry.color} fillOpacity={0.7} />
+                                <Cell key={`cell-${index}`} fill={entry.color} fillOpacity={0.85} />
                             ))}
                         </Bar>
                     </BarChart>
@@ -85,3 +105,4 @@ export const ScorePanel: React.FC = () => {
         </motion.div>
     );
 };
+

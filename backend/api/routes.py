@@ -77,6 +77,21 @@ def start_run(req: RunStartRequest, request: Request):
 def get_run_status(run_id: str):
     meta = RUNS.get(run_id)
     if not meta:
+        p = results_path(run_id)
+        if p.exists():
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                return RunStatusResponse(
+                    run_id=data.get("run_id", run_id),
+                    status=data.get("final_status", "FAILED"),
+                    message=f"Status: {data.get('final_status', 'FAILED')}",
+                    current_iteration=data.get("iterations_used", 0),
+                    retry_limit=data.get("retry_limit", 5),
+                    started_at=data.get("start_time", now_iso()),
+                    updated_at=data.get("end_time", now_iso()),
+                )
+            except Exception:
+                pass
         raise HTTPException(status_code=404, detail="Unknown run_id")
 
     return RunStatusResponse(

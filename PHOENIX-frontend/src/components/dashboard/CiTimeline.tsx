@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { History, Activity, Calendar, ArrowRight, ShieldCheck } from 'lucide-react';
+import { History, Calendar, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { StatusBadge } from './StatusBadge';
 import { useRunStore } from '../../store/runStore';
 
@@ -10,85 +10,102 @@ export const CiTimeline: React.FC = () => {
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-white rounded-[2.5rem] p-10 md:p-14 shadow-xl shadow-black/5 border border-white/20"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: 'spring', damping: 28, stiffness: 300, delay: 0.15 }}
+            className="apple-glass rounded-[2rem] p-8 md:p-10 shadow-xl"
         >
-            <div className="flex items-center justify-between mb-16">
-                <div>
-                    <h3 className="text-2xl font-black italic tracking-tight text-black mb-1 uppercase">Lifecycle</h3>
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest pl-0.5">Sequential validation history</p>
+            {/* Header */}
+            <div className="flex items-center justify-between pb-6 mb-8 border-b border-black/[0.06]">
+                <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center">
+                        <History className="w-4 h-4" />
+                    </div>
+                    <div>
+                        <h3 className="text-lg font-bold text-neutral-900 tracking-tight sf-display">
+                            Verification Lifecycle
+                        </h3>
+                        <p className="text-[11px] text-neutral-500 font-medium">
+                            Step-by-step test gate and compile progression
+                        </p>
+                    </div>
                 </div>
-                <div className="flex flex-col items-end">
-                    <span className="text-xs font-black text-black italic">{results?.iterations_used || 0} / {results?.retry_limit || 5}</span>
-                    <span className="text-[9px] font-bold text-gray-300 uppercase tracking-widest">Retry Capacity</span>
+
+                <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-semibold text-neutral-600 bg-black/[0.04] px-3 py-1 rounded-full border border-black/[0.05]">
+                        {results?.iterations_used || 0} / {results?.retry_limit || 5} Cycles
+                    </span>
                 </div>
             </div>
 
-            <div className="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-px before:bg-gradient-to-b before:from-transparent before:via-gray-100 before:to-transparent">
+            {/* Timeline Stream */}
+            <div className="relative space-y-6 before:absolute before:inset-0 before:left-4 md:before:left-5 before:h-full before:w-[2px] before:bg-gradient-to-b before:from-black/[0.08] before:via-black/[0.04] before:to-transparent">
                 {timeline.length === 0 ? (
-                    <div className="py-24 text-center w-full bg-gray-50/50 rounded-3xl border border-dashed border-gray-100">
-                        <span className="text-[10px] font-bold text-gray-300 uppercase tracking-[0.3em] italic">Timeline awaiting lifecycle start</span>
+                    <div className="py-14 text-center w-full bg-black/[0.02] rounded-2xl border border-dashed border-black/[0.08]">
+                        <span className="text-xs font-medium text-neutral-400">
+                            Awaiting lifecycle execution...
+                        </span>
                     </div>
                 ) : (
                     timeline.map((item, i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: i * 0.05 }}
-                            className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group"
+                            className="relative flex items-start gap-4 md:gap-5 pl-1"
                         >
-                            {/* Dot / Number Circle */}
-                            <div className="flex items-center justify-center w-10 h-10 rounded-full border border-gray-100 bg-white shadow-sm z-10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 group-hover:border-[#e8602c] group-hover:shadow-[#e8602c]/20 transition-all duration-500">
-                                <span className="text-[10px] font-black italic text-black group-hover:text-[#e8602c] transition-colors">0{item.iteration}</span>
+                            {/* Circle Node */}
+                            <div className="relative z-10 flex items-center justify-center w-8 h-8 rounded-full border border-black/[0.08] bg-white text-neutral-800 shadow-sm shrink-0 mt-0.5">
+                                <span className="text-[10px] font-bold sf-mono">0{item.iteration}</span>
                             </div>
 
                             {/* Card Content */}
-                            <div className="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] p-6 md:p-8 rounded-[2rem] bg-gray-50/50 border border-transparent hover:border-gray-100 hover:bg-white transition-all duration-500 shadow-none hover:shadow-2xl hover:shadow-black/5 group-hover:translate-x-2 md:group-hover:translate-x-0 md:group-odd:group-hover:-translate-x-2 md:group-even:group-hover:translate-x-2 ml-4 md:ml-0 md:mr-0">
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
-                                    <div className="flex items-center gap-2 font-bold text-[10px] uppercase tracking-widest text-[#e8602c]">
-                                        <Calendar className="w-3.5 h-3.5" />
-                                        Iter {item.iteration} — {item.timestamp}
+                            <div className="flex-1 p-5 rounded-2xl bg-black/[0.025] hover:bg-black/[0.04] border border-black/[0.05] transition-all">
+                                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
+                                        <Calendar className="w-3.5 h-3.5 text-[#e8602c]" />
+                                        <span>Iteration {item.iteration} • {item.timestamp}</span>
                                     </div>
-                                    <StatusBadge status={item.status} className="scale-75 origin-left sm:origin-right" />
+                                    <StatusBadge status={item.status} className="scale-90 origin-right" />
                                 </div>
-                                <p className="text-sm font-bold text-black italic leading-relaxed">
+                                <p className="text-xs font-medium text-neutral-800 leading-relaxed">
                                     {item.summary}
                                 </p>
-                                <div className="mt-6 flex items-center gap-2 text-[9px] font-bold text-gray-300 uppercase tracking-[0.2em] group-hover:text-black transition-colors">
-                                    <Activity className="w-3.5 h-3.5" />
-                                    Validation Segment Complete
-                                </div>
                             </div>
                         </motion.div>
                     ))
                 )}
             </div>
 
+            {/* Passed Achievement Card */}
             {results?.final_status === 'PASSED' && (
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mt-16 p-10 rounded-[2.5rem] bg-black flex items-center justify-between overflow-hidden relative group cursor-pointer"
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                    className="mt-8 p-6 md:p-7 rounded-2xl apple-glass-dark text-white flex items-center justify-between overflow-hidden relative"
                 >
-                    <div className="absolute top-0 right-0 p-4 opacity-5 scale-[4] -rotate-12 translate-x-1/4 translate-y-1/4 group-hover:rotate-0 transition-transform duration-1000">
-                        <ShieldCheck className="w-32 h-32 text-white" />
+                    <div className="flex items-center gap-4 relative z-10">
+                        <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/30">
+                            <ShieldCheck className="w-6 h-6" />
+                        </div>
+                        <div>
+                            <h4 className="text-base font-bold text-white tracking-tight sf-display">
+                                Pipeline Deflected & Stabilized
+                            </h4>
+                            <p className="text-xs text-neutral-400 mt-0.5">
+                                Autonomous agent resolved all test suite regressions
+                            </p>
+                        </div>
                     </div>
-                    <div className="z-10">
-                        <h4 className="text-white font-black italic text-3xl tracking-tighter mb-1 uppercase">Code Deflected</h4>
-                        <p className="text-[10px] font-bold text-white/30 uppercase tracking-[0.4em]">Autonomous verification finalized</p>
+
+                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/90">
+                        <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                     </div>
-                    <motion.div
-                        whileHover={{ x: 10 }}
-                        className="w-14 h-14 rounded-full border border-white/20 flex items-center justify-center text-white group-hover:bg-[#e8602c] group-hover:border-transparent transition-all z-10"
-                    >
-                        <ArrowRight className="w-7 h-7" />
-                    </motion.div>
                 </motion.div>
             )}
         </motion.div>
     );
 };
+

@@ -9,13 +9,14 @@ class SandboxError(RuntimeError):
     pass
 
 
-def _run(cmd: list[str], timeout_s: int) -> tuple[int, str]:
+def _run(cmd: list[str], timeout_s: int, cwd: Path | None = None) -> tuple[int, str]:
     try:
         p = subprocess.run(
             cmd,
             capture_output=True,
             text=True,
             timeout=timeout_s,
+            cwd=str(cwd.resolve()) if cwd else None,
         )
         out = (p.stdout or "") + (p.stderr or "")
         return p.returncode, out
@@ -89,6 +90,16 @@ def _test_bootstrap_snippet(test_cmd: str) -> str:
     return " && ".join(installs) + " && "
 
 
+
+def _is_docker_unavailable(out: str) -> bool:
+    low = (out or "").lower()
+    return any(marker in low for marker in (
+        "docker:", "error getting credentials", "failed to connect to the docker api",
+        "daemon is running", "cannot connect to the docker daemon", "docker daemon",
+        "npipe://", "dockerdesktoplinuxengine", "the system cannot find the file specified"
+    ))
+
+
 def run_lint_in_docker(
     repo_dir: Path,
     lint_cmd: str,
@@ -112,10 +123,10 @@ def run_lint_in_docker(
 
     code, out = _run(cmd, timeout_s=timeout_s)
     
-    # Fallback to local if docker fails due to environment issues (like credentials)
-    if code != 0 and ("docker:" in out.lower() or "error getting credentials" in out.lower()):
+    # Fallback to local if docker fails due to environment issues (like credentials or daemon down)
+    if code != 0 and _is_docker_unavailable(out):
         local_cmd = _local_shell_cmd(f"{_lint_bootstrap_snippet(lint_cmd)}{lint_cmd or _lint_cmd()}")
-        code, out = _run(local_cmd, timeout_s=timeout_s)
+        code, out = _run(local_cmd, timeout_s=timeout_s, cwd=repo_dir)
         out = f"[fallback level=local] Docker failed, running locally:\n{out}"
 
     return (code == 0), out
@@ -145,9 +156,9 @@ def run_tests_in_docker(
     code, out = _run(cmd, timeout_s=timeout_s)
 
     # Fallback to local if docker fails
-    if code != 0 and ("docker:" in out.lower() or "error getting credentials" in out.lower()):
+    if code != 0 and _is_docker_unavailable(out):
         local_cmd = _local_shell_cmd(test_cmd or _test_cmd())
-        code, out = _run(local_cmd, timeout_s=timeout_s)
+        code, out = _run(local_cmd, timeout_s=timeout_s, cwd=repo_dir)
         out = f"[fallback level=local] Docker failed, running locally:\n{out}"
 
     return (code == 0), out
@@ -171,9 +182,10 @@ def run_command_in_docker(
     ]
     code, out = _run(cmd, timeout_s=timeout_s)
 
-    if code != 0 and ("docker:" in out.lower() or "error getting credentials" in out.lower()):
+    if code != 0 and _is_docker_unavailable(out):
         local_cmd = _local_shell_cmd(command)
-        code, out = _run(local_cmd, timeout_s=timeout_s)
+        code, out = _run(local_cmd, timeout_s=timeout_s, cwd=repo_dir)
         out = f"[fallback level=local] Docker failed, running locally:\n{out}"
 
     return (code == 0), out
+

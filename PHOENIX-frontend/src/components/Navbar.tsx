@@ -75,13 +75,15 @@ const Navbar: React.FC = () => {
     return (
         <>
             <motion.nav
-                className="fixed top-0 left-0 w-full z-[100] px-8 md:px-12 py-3"
+                className="fixed top-0 left-0 w-full z-[100] px-8 md:px-12 py-3 backdrop-blur-xl"
                 style={{
-                    backgroundColor: navBg
+                    backgroundColor: location.pathname === '/dashboard' ? 'rgba(188, 147, 152, 0.82)' : navBg,
+                    backdropFilter: 'blur(24px) saturate(190%)',
+                    WebkitBackdropFilter: 'blur(24px) saturate(190%)',
                 }}
-                initial={{ y: -20, opacity: 0 }}
+                initial={{ y: -10, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 1.2, delay: 0.8, ease: [0.215, 0.61, 0.355, 1] }}
+                transition={{ duration: 0.5, ease: [0.215, 0.61, 0.355, 1] }}
             >
                 {/* Full-width underline */}
                 <div

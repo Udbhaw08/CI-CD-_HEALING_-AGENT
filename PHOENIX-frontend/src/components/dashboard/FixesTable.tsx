@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FileText, Bug, Hash, MessageSquare, ShieldCheck, ShieldAlert } from 'lucide-react';
+import { FileCode, Bug, Sparkles, CheckCircle2 } from 'lucide-react';
 import { StatusBadge } from './StatusBadge';
 import { useRunStore } from '../../store/runStore';
 
@@ -10,35 +10,58 @@ export const FixesTable: React.FC = () => {
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="bg-white rounded-[2.5rem] p-10 md:p-14 shadow-xl shadow-black/5 border border-white/20 overflow-hidden"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: 'spring', damping: 28, stiffness: 300, delay: 0.1 }}
+            className="apple-glass rounded-[2rem] p-8 md:p-10 shadow-xl overflow-hidden"
         >
-            <div className="mb-12">
-                <h3 className="text-2xl font-black italic tracking-tight text-black mb-1 uppercase">Patch History</h3>
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest pl-0.5">Iterative bug rectification log</p>
+            {/* Header */}
+            <div className="flex items-center justify-between pb-6 mb-6 border-b border-black/[0.06]">
+                <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center">
+                        <Bug className="w-4 h-4" />
+                    </div>
+                    <div>
+                        <h3 className="text-lg font-bold text-neutral-900 tracking-tight sf-display">
+                            Patch & Mutation Ledger
+                        </h3>
+                        <p className="text-[11px] text-neutral-500 font-medium">
+                            Synthesized fixes applied to repository tree
+                        </p>
+                    </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-semibold text-neutral-500 bg-black/[0.04] px-3 py-1 rounded-full border border-black/[0.05]">
+                        {fixes.length} {fixes.length === 1 ? 'patch' : 'patches'}
+                    </span>
+                </div>
             </div>
 
-            <div className="overflow-x-auto -mx-10 md:-mx-14 px-10 md:px-14">
-                <table className="w-full text-left min-w-[700px]">
+            {/* Table */}
+            <div className="overflow-x-auto -mx-8 md:-mx-10 px-8 md:px-10">
+                <table className="w-full text-left min-w-[650px]">
                     <thead>
-                        <tr className="border-b border-gray-100 italic">
-                            <th className="pb-6 text-[10px] font-black text-black uppercase tracking-widest pl-2">File</th>
-                            <th className="pb-6 text-[10px] font-black text-black uppercase tracking-widest">Bug Type</th>
-                            <th className="pb-6 text-[10px] font-black text-black uppercase tracking-widest">Line Number</th>
-                            <th className="pb-6 text-[10px] font-black text-black uppercase tracking-widest">Commit Message</th>
-                            <th className="pb-6 text-[10px] font-black text-black uppercase tracking-widest text-right pr-2">State</th>
+                        <tr className="border-b border-black/[0.06]">
+                            <th className="pb-3 text-[11px] font-semibold text-neutral-400 uppercase tracking-wider pl-2">Source File</th>
+                            <th className="pb-3 text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">Classification</th>
+                            <th className="pb-3 text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">Location</th>
+                            <th className="pb-3 text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">Commit Detail</th>
+                            <th className="pb-3 text-[11px] font-semibold text-neutral-400 uppercase tracking-wider text-right pr-2">Verification</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-50">
+                    <tbody className="divide-y divide-black/[0.04]">
                         {fixes.length === 0 ? (
                             <tr>
-                                <td colSpan={5} className="py-24 text-center">
-                                    <div className="flex flex-col items-center gap-4 opacity-20">
-                                        <Bug className="w-10 h-10 text-black" />
-                                        <span className="text-[10px] font-black text-black uppercase tracking-[0.3em] italic">No active patches recorded</span>
+                                <td colSpan={5} className="py-16 text-center">
+                                    <div className="flex flex-col items-center gap-3">
+                                        <div className="w-12 h-12 rounded-2xl bg-black/[0.03] border border-black/[0.05] flex items-center justify-center text-neutral-400">
+                                            <FileCode className="w-6 h-6" />
+                                        </div>
+                                        <p className="text-sm font-semibold text-neutral-700">No Patches Recorded</p>
+                                        <span className="text-xs text-neutral-400 max-w-sm">
+                                            Dispatched agent will systematically locate errors and log synthetic patches here.
+                                        </span>
                                     </div>
                                 </td>
                             </tr>
@@ -46,28 +69,32 @@ export const FixesTable: React.FC = () => {
                             fixes.map((fix, i) => (
                                 <motion.tr
                                     key={i}
-                                    initial={{ opacity: 0, x: -10 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: i * 0.05 }}
-                                    className="group hover:bg-gray-50/50 transition-all duration-300"
+                                    initial={{ opacity: 0, y: 6 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: i * 0.04 }}
+                                    className="group hover:bg-black/[0.025] transition-colors rounded-xl"
                                 >
-                                    <td className="py-8 pl-2">
-                                        <span className="text-sm font-bold text-black break-all group-hover:text-[#e8602c] transition-colors">{fix.file}</span>
+                                    <td className="py-4 pl-2">
+                                        <span className="text-xs font-semibold text-neutral-900 group-hover:text-[#e8602c] transition-colors sf-mono">
+                                            {fix.file}
+                                        </span>
                                     </td>
-                                    <td className="py-8">
-                                        <span className="px-3 py-1 bg-gray-100 rounded-lg text-[9px] font-black text-gray-400 uppercase tracking-widest border border-gray-200">
+                                    <td className="py-4">
+                                        <span className="px-2.5 py-1 bg-black/[0.04] text-neutral-700 rounded-lg text-[10px] font-semibold uppercase tracking-wider border border-black/[0.06]">
                                             {fix.bug_type}
                                         </span>
                                     </td>
-                                    <td className="py-8">
-                                        <span className="text-xs font-bold text-gray-400 font-mono tracking-tighter">LINE {fix.line_number}</span>
+                                    <td className="py-4">
+                                        <span className="text-xs font-mono font-medium text-neutral-500 bg-black/[0.03] px-2 py-0.5 rounded">
+                                            L:{fix.line_number}
+                                        </span>
                                     </td>
-                                    <td className="py-8 max-w-[280px]">
-                                        <p className="text-xs font-medium text-gray-500 truncate italic" title={fix.commit_message}>
-                                            {fix.commit_message || 'N/A'}
+                                    <td className="py-4 max-w-[260px]">
+                                        <p className="text-xs text-neutral-600 truncate" title={fix.commit_message}>
+                                            {fix.commit_message || 'Auto-generated patch'}
                                         </p>
                                     </td>
-                                    <td className="py-8 text-right pr-2">
+                                    <td className="py-4 text-right pr-2">
                                         <StatusBadge status={fix.status} className="scale-90 origin-right" />
                                     </td>
                                 </motion.tr>
@@ -79,3 +106,4 @@ export const FixesTable: React.FC = () => {
         </motion.div>
     );
 };
+
