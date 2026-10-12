@@ -5,9 +5,7 @@ import Navbar from '../components/Navbar';
 import { InputSection } from '../components/dashboard/InputSection';
 import { RunSummaryCard } from '../components/dashboard/RunSummaryCard';
 import { ScorePanel } from '../components/dashboard/ScorePanel';
-import { FixesTable } from '../components/dashboard/FixesTable';
-import { CiTimeline } from '../components/dashboard/CiTimeline';
-import { LiveConsole } from '../components/dashboard/LiveConsole';
+import { OperationsHub } from '../components/dashboard/OperationsHub';
 
 const Dashboard: React.FC = () => {
     return (
@@ -79,9 +77,7 @@ const Dashboard: React.FC = () => {
 
                     {/* RIGHT COLUMN: Operations & Timeline */}
                     <div className="space-y-8 min-w-0">
-                        <FixesTable />
-                        <CiTimeline />
-                        <LiveConsole />
+                        <OperationsHub />
 
                         {/* System Footer Bar */}
                         <div className="pt-16 pb-8 border-t border-white/20 flex flex-wrap items-center justify-between gap-6 opacity-70 text-white">

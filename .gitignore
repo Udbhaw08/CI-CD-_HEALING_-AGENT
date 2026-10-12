@@ -41,3 +41,8 @@ runs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local Interview & Private Notes
+INTERVIEW_PLAYBOOK.md
+interview_playbook.md
+

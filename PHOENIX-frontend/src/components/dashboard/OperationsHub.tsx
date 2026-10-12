@@ -243,7 +243,7 @@ export const OperationsHub: React.FC = () => {
             </div>
 
             {/* Content Display Panels (Standardized Height, Internal Scrolling) */}
-            <div className="relative min-h-[500px] flex-1">
+            <div className="relative min-h-[580px] flex-1">
                 <AnimatePresence mode="wait">
                     {/* 1. LIVE CONSOLE TAB */}
                     {activeTab === 'console' && (
@@ -253,7 +253,7 @@ export const OperationsHub: React.FC = () => {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.2 }}
-                            className="flex flex-col h-[500px]"
+                            className="flex flex-col h-[580px]"
                         >
                             {/* macOS Terminal Window Frame */}
                             <div className="rounded-2xl overflow-hidden border border-white/10 shadow-xl flex-1 flex flex-col bg-[#1c1c1f]">
@@ -342,7 +342,7 @@ export const OperationsHub: React.FC = () => {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.2 }}
-                            className="h-[500px] flex flex-col"
+                            className="h-[580px] flex flex-col"
                         >
                             <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/[0.05]">
                                 <div>
@@ -427,7 +427,7 @@ export const OperationsHub: React.FC = () => {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.2 }}
-                            className="h-[500px] flex flex-col"
+                            className="h-[580px] flex flex-col"
                         >
                             <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/[0.05]">
                                 <div>
@@ -505,7 +505,7 @@ export const OperationsHub: React.FC = () => {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.2 }}
-                            className="h-[500px] flex flex-col gap-4 overflow-y-auto pr-1"
+                            className="h-[580px] flex flex-col gap-4 overflow-y-auto pr-1"
                         >
                             {/* Split Pane 1: Mini Console */}
                             <div className="rounded-xl overflow-hidden border border-white/10 bg-[#1c1c1f]">
@@ -579,7 +579,7 @@ export const OperationsHub: React.FC = () => {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.2 }}
-                            className="h-[500px] flex flex-col"
+                            className="h-[580px] flex flex-col"
                         >
                             <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/[0.05]">
                                 <div>
