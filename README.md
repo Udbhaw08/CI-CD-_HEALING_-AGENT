@@ -13,8 +13,8 @@ Phoenix is an autonomous system that detects CI test failures, analyzes raw comp
 ## 🔗 Project Links
 
 - **GitHub Repository**: [udbhaw08/CI-CD-_HEALING_-AGENT](https://github.com/udbhaw08/CI-CD-_HEALING_-AGENT.git)
-- **Live Frontend Dashboard**: [Live Site](https://autonomous-ci-cd-healing-agent-ten.vercel.app/)
-- **Backend API Docs**: [FastAPI OpenAPI Docs](https://autonomous-ci-cd-healing-agent-s3br.onrender.com/docs#/runs)
+- **Live Frontend Dashboard**: [Live Site](https://autonomous-ci-cd-healing-agent-gilt.vercel.app/)
+- **Backend API Docs**: [FastAPI OpenAPI Docs](https://phoenix-healing-backend.onrender.com/docs#/runs)
 - **Video Demonstration**: [LinkedIn Demonstration Post](https://www.linkedin.com/posts/adarsh-singh-44356b307_rift2026-hackathon-devops-activity-7430437335823110144-tFoB)
 
 ---

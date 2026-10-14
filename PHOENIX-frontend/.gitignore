@@ -37,3 +37,4 @@ runs/
 Thumbs.db
 .vscode/
 .idea/
+.vercel
